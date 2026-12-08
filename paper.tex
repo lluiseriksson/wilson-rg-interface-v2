@@ -133,7 +133,7 @@ Fix an asymptotically free one-loop inverse-coupling trajectory $u_k(n) := u_{\m
     (M_0, n, u) \longmapsto \bigl(2^n M_0,\; \beta_{\mathrm{IR}} + \gamma n,\; 2^n u\bigr)
   \]
   is strictly injective on $\N^3$. In particular, no bounded-depth slice $n \le n_0$ (and certainly not $n = 1$) can cover any depth $n > n_0$.
-  \item \textbf{Finite-depth strong-coupling exit} (\texttt{v2\_strong\_coupling\_exit}): For every finite strong-coupling radius $\beta_{\mathrm{sc}} \in \Q$, there exists $n_0 \in \N$ (explicitly $n_0 = \lfloor |(\beta_{\mathrm{sc}} - \beta_{\mathrm{IR}})/\gamma| \rfloor + 1$ in reduced form) such that $\beta_0(n) > \beta_{\mathrm{sc}}$ for all $n \ge n_0$. Thus fixed-radius strong-coupling cluster expansions~\cite{OsterwalderSeiler1978} cannot discharge the trajectory uniformly in $n$.
+  \item \textbf{Finite-depth strong-coupling exit} (\texttt{v2\_strong\_coupling\_exit}): For every finite strong-coupling radius $\beta_{\mathrm{sc}} \in \Q$, writing the reduced fraction $q := (\beta_{\mathrm{sc}} - \beta_{\mathrm{IR}})/\gamma = q_{\mathrm{num}}/q_{\mathrm{den}}$ ($q_{\mathrm{den}} \ge 1$), there exists $n_0 \in \N$ (explicitly $n_0 = |q_{\mathrm{num}}| + 1$, or tighter $n_0 = \lfloor |q| \rfloor + 1$) such that $\beta_0(n) > \beta_{\mathrm{sc}}$ for all $n \ge n_0$. Thus fixed-radius strong-coupling cluster expansions~\cite{OsterwalderSeiler1978} cannot discharge the trajectory uniformly in $n$.
   \item \textbf{Triangle-inequality anti-bypass} (\texttt{v2\_triangle\_inequality\_anti\_bypass}): Fix $u \in \N$, $p = m + 2 \ge 2$, $C_2 \ge 0$, $q_0 \ge 0$, and suppose a continuum-scaled correlator remains non-vanishing at physical IR separation $u$: $|c_0^{(n)}(u)| \ge \delta_0 > 0$ for all $n \ge 1$. Then it is \emph{impossible} for the trivial triangle-inequality bound
   \[
     |c_0^{(n)}(u)| + |c_1^{(n)}(u)| \le C_2\, q_0^u\, g_0(n)^{2p}
@@ -144,7 +144,7 @@ Fix an asymptotically free one-loop inverse-coupling trajectory $u_k(n) := u_{\m
 
 \begin{proof}
 (1) From $\beta_{\mathrm{IR}} + \gamma n_1 = \beta_{\mathrm{IR}} + \gamma n_2$ and $\gamma > 0$, additive and multiplicative cancellation give $n_1 = n_2$; then $2^{n_1} > 0$ cancels from $2^{n_1} M_1 = 2^{n_1} M_2$ and $2^{n_1} u_1 = 2^{n_1} u_2$.
-(2) By the exact rational Archimedean bound $q < |q_{\mathrm{num}}| + 1$ applied to $q = (\beta_{\mathrm{sc}} - \beta_{\mathrm{IR}})/\gamma$, every $n \ge n_0$ satisfies $q < n$, whence $\beta_{\mathrm{sc}} < \beta_{\mathrm{IR}} + \gamma n$.
+(2) Writing $q = (\beta_{\mathrm{sc}} - \beta_{\mathrm{IR}})/\gamma = q_{\mathrm{num}}/q_{\mathrm{den}}$ with $q_{\mathrm{den}} \ge 1$, the exact rational Archimedean bound gives $q \le |q| < \lfloor |q| \rfloor + 1 \le |q_{\mathrm{num}}| + 1 = n_0$ (the Lean proof certifies $n_0 = |q_{\mathrm{num}}| + 1$ directly via $q_{\mathrm{num}} < (|q_{\mathrm{num}}|+1) q_{\mathrm{den}}$); hence every $n \ge n_0$ satisfies $q < n$, whence $\beta_{\mathrm{sc}} < \beta_{\mathrm{IR}} + \gamma n$.
 (3) Put $B := C_2 q_0^u / \delta_0$ and $M := \max(1, B)$. By~(2) with $\beta_{\mathrm{IR}} = u_{\mathrm{IR}}$ and $\gamma = b_0$, choose $n \ge 1$ such that $U := u_0(n) = u_{\mathrm{IR}} + b_0 n > M$. Since $U > 1$ and $p \ge 2$, we have $U^p \ge U > M \ge B$, so $C_2 q_0^u g_0(n)^{2p} = C_2 q_0^u / U^p < \delta_0 \le |c_0^{(n)}(u)| \le |c_0^{(n)}(u)| + |c_1^{(n)}(u)|$, contradicting the triangle-inequality bound.
 \end{proof}
 
@@ -252,7 +252,7 @@ For a compact Lie group $G$ (e.g.\ $\mathrm{SU}(N_c)$ equipped with its Borel $\
 
 \begin{proposition}[Analytic continuous-group pushforward transport; paper-level]
 \label{prop:continuous-transport}
-Let $G$ be a compact Lie group, $d \ge 2$, $N = 2^n M_0$, $\beta \in \R$, and $\mu_{N,\beta}^W$ the Wilson Gibbs Borel probability measure on $\mathcal{A}_N(G) = G^{E_N}$ with density proportional to $\exp(-\beta \sum_p \operatorname{Re}\Tr(I - \hol(A; p)))$ against $\mu_H^{\otimes |E_N|}$. Fix $f \in \mathcal{F}_{\mathrm{bmc}}(G)$ with $\|f\|_\infty \le M_f$, and let $B^{(k)} : \mathcal{A}_{2^n M_0}(G) \to \mathcal{A}_{2^{n-k}M_0}(G)$ be any continuous (e.g.\ bare two-link $r=0$) gauge-covariant blocking composition, with pushforward $\mu^{(k)} := (B^{(k)})_* \mu_{N,\beta}^W$. Then:
+Let $G$ be a compact Lie group equipped with a faithful finite-dimensional unitary representation $\rho : G \to \mathrm{U}(N_c)$ (e.g.\ $G = \mathrm{SU}(N_c)$ in its fundamental representation), $d \ge 2$, $N = 2^n M_0$, $\beta \in \R$, and $\mu_{N,\beta}^W$ the Wilson Gibbs Borel probability measure on $\mathcal{A}_N(G) = G^{E_N}$ with density proportional to $\exp(-\beta \sum_p \operatorname{Re}\Tr(I_{N_c} - \rho(\hol(A; p))))$ against $\mu_H^{\otimes |E_N|}$. Fix $f \in \mathcal{F}_{\mathrm{bmc}}(G)$ with $\|f\|_\infty \le M_f$, and let $B^{(k)} : \mathcal{A}_{2^n M_0}(G) \to \mathcal{A}_{2^{n-k}M_0}(G)$ be any continuous (e.g.\ bare two-link $r=0$) gauge-covariant blocking composition, with pushforward $\mu^{(k)} := (B^{(k)})_* \mu_{N,\beta}^W$. Then:
 \begin{enumerate}
   \item $B^{(k)}$ is continuous, hence Borel-measurable, and $\mu^{(k)}$ is a Borel probability measure on $\mathcal{A}_{2^{n-k}M_0}(G)$.
   \item Every stage-$k$ plaquette observable $O_p(A') := f(\hol(A'; p))$ and its pullback $O_p \circ B^{(k)}$ are Borel-measurable and uniformly bounded by $M_f$, hence belong to $L^\infty(\mu^{(k)}) \subset L^2(\mu^{(k)})$ and $L^\infty(\mu_{N,\beta}^W) \subset L^2(\mu_{N,\beta}^W)$ with $|\Cov_{\mu^{(k)}}(O_p, O_q)| \le 2 M_f^2$.
@@ -282,7 +282,7 @@ Fix staple radius $r \in \N$, packaged observable $f \in \mathcal{F}_{\mathrm{bm
   \text{(IR)} &\quad \bigl|c_{M_0, n, n}^{(Z)}(u)\bigr| \le C_1\, q_{\mathrm{IR}}^u, \\
   \text{(UV)} &\quad \bigl|R_{M_0, n, k}^{(Z)}(u)\bigr| \le C_2\, q_{\mathrm{UV}}^u\, \bigl(g_k(n)^2\bigr)^p \qquad (\forall\, 0 \le k < n).
 \end{align*}
-(Note: Version~1's redundant and fixed-point-breaking \texttt{(NZ)} clause is removed; non-degeneracy is verified separately on witnesses and via Theorem~\ref{thm:v2-antibypass}(3).)
+(Note: Version~1's redundant and fixed-point-breaking \texttt{(NZ)} clause is removed; non-degeneracy is verified separately on witnesses and via Theorem~\ref{thm:v2-antibypass}(3). In the standalone Lean formalization, \texttt{AFMultiscaleRGGate} is deliberately stated for a general indexed tower $c_{M_0,n,k}(u)$ so that soundness and non-vacuity (Proposition~\ref{prop:w3}) can be audited independently of a particular measure; in physical applications to a Wilson tower, $c_{M_0,n,k}(u)$ is instantiated as the pre-rescaled pushforward covariance $a_n^{-2\Delta} \Cov_{\mu^{(k)}}(O_0, O_{2^{n-k}(2u)})$ so that $c_{M_0,n,0}(u)$ carries the canonical scaling dimension $\Delta$ while $Z_{M_0,n}(0)=1$ fixes the UV normalization.)
 \end{definition}
 
 \begin{theorem}[Version~2 Gate Soundness]
@@ -397,7 +397,7 @@ Every quantitative identity and witness in the manuscript is independently cross
 \toprule
 \textbf{Witness / Suite} & \textbf{Exact Value / Bound} & \textbf{Role in Manuscript} \\
 \midrule
-Suite~1: AF partial sum ($u_{\mathrm{IR}}=2, b_0=1, p=2$) & $n=1\!: 1/9,\; n=2\!: 25/144,\; n=4\!: 829/3600 < 1/2$ & Thm.~\ref{thm:af-flow}(5) uniform cap \\
+Suite~1: AF partial sum ($u_{\mathrm{IR}}=2, b_0=1, p=2$) & $n=1\!: 1/9,\; n=2\!: 25/144,\; n=4\!: 869/3600 < 1/2$ & Thm.~\ref{thm:af-flow}(5) uniform cap \\
 Suite~2: $r$-staple overlap ($u = r$) & $D_2^{(1)}(2,1) = -3,\; D_3^{(2)}(3,2) = -5$ & Thm.~\ref{thm:rstaple}(3) sharp threshold \\
 Suite~3: v2 injectivity grid & $90/90$ distinct $(2^n M_0, \beta_{\mathrm{IR}}+\gamma n, 2^n u)$ & Thm.~\ref{thm:v2-antibypass}(1) non-collapse \\
 Suite~4: $\Z_2$ ladder enum.\ ($N=8, L=4$) & $Z_8 = 1{,}679{,}617$, enum.\ $=$ transfer matrix & Prop.~\ref{prop:decimation} \& Thm.~\ref{thm:transfer-matrix} \\
@@ -420,7 +420,7 @@ Four major mathematical problems remain completely open and are not claimed here
 \section{Reproducibility}
 \label{sec:repro}
 
-The complete standalone repository is published under the MIT license (code/Lean) and CC-BY-4.0 (manuscript) at \url{https://github.com/lluiseriksson/wilson-rg-interface-v2} (release tag \texttt{v1.0.0}), corresponding to canonical record \url{https://airr.science/papers/ARR-2026-0WG9YDY5BA9S3RF4/}, with continuous integration verifying all Lean~4.36.0 and Python/SymPy checks on both \texttt{main} and the release tag:
+The complete standalone repository is published under the MIT license (code/Lean) and CC-BY-4.0 (manuscript) at \url{https://github.com/lluiseriksson/wilson-rg-interface-v2} (release tag \texttt{v1.0.1}), corresponding to canonical record \url{https://airr.science/papers/ARR-2026-0WG9YDY5BA9S3RF4/}, with continuous integration verifying all Lean~4.36.0 and Python/SymPy checks on both \texttt{main} and the release tag:
 \begin{verbatim}
 cd lean
 lean -DwarningAsError=true -o WilsonRGInterface.olean WilsonRGInterface.lean
