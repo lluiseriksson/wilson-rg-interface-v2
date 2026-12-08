@@ -1,0 +1,42 @@
+import WilsonRGInterface
+
+/-! Axiom audit of all 38 headline theorems in WilsonRGInterface (ARR-2026-0WG9YDY5BA9S3RF4 v2). -/
+
+#print axioms WilsonRGInterface.invCoupling_pos
+#print axioms WilsonRGInterface.af_coupling_sq_pos
+#print axioms WilsonRGInterface.af_coupling_sq_strictMono_uv_to_ir
+#print axioms WilsonRGInterface.af_coupling_one_loop_recursion
+#print axioms WilsonRGInterface.af_step_telescoping_bound
+#print axioms WilsonRGInterface.af_coupling_pow_sum_bound
+#print axioms WilsonRGInterface.holonomy_gauge_covariant
+#print axioms WilsonRGInterface.class_observable_gauge_invariant
+#print axioms WilsonRGInterface.coarseEmbed_shift_wrap
+#print axioms WilsonRGInterface.blockMap_local
+#print axioms WilsonRGInterface.blockMap_gauge_covariant
+#print axioms WilsonRGInterface.blockMap_plaquette_8edge
+#print axioms WilsonRGInterface.iteratedBlockMap_gauge_covariant
+#print axioms WilsonRGInterface.periodicDist_symm
+#print axioms WilsonRGInterface.periodicDist_triangle
+#print axioms WilsonRGInterface.touch_step_potential_le_one
+#print axioms WilsonRGInterface.canonicalPlaquette_dist_eq
+#print axioms WilsonRGInterface.canonicalPlaquette_dist_doubles
+#print axioms WilsonRGInterface.rStaple_support_interval_closed_form
+#print axioms WilsonRGInterface.rStaple_kStep_separation_lower
+#print axioms WilsonRGInterface.rStaple_overlap_counterexample_below_threshold
+#print axioms WilsonRGInterface.bare_kStep_separation_sharp
+#print axioms WilsonRGInterface.intermediate_remainder_separation_pos
+#print axioms WilsonRGInterface.countermodel1_scalar_relabeling
+#print axioms WilsonRGInterface.countermodel2_sink_flow_trivial
+#print axioms WilsonRGInterface.countermodel3_per_volume_vacuous
+#print axioms WilsonRGInterface.countermodel4_odd_dyadic_needs_depth_zero
+#print axioms WilsonRGInterface.countermodel5_v1_n1_collapse
+#print axioms WilsonRGInterface.v2_domain_injective_no_collapse
+#print axioms WilsonRGInterface.v2_strong_coupling_exit
+#print axioms WilsonRGInterface.v2_triangle_inequality_anti_bypass
+#print axioms WilsonRGInterface.finitePushforward_isProb_and_cov_transport
+#print axioms WilsonRGInterface.wf_renormalized_telescoping
+#print axioms WilsonRGInterface.af_multiscale_gate_soundness
+#print axioms WilsonRGInterface.concrete_af_gate_witness
+#print axioms WilsonRGInterface.z2_ladder_holonomy_and_decimation
+#print axioms WilsonRGInterface.transfer_matrix_exact_cov_identity
+#print axioms WilsonRGInterface.witness_T522_unrenormalized_amplification

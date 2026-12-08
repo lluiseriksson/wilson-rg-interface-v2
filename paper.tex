@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\usepackage{hyperref}
+\emergencystretch=4em
+\sloppy
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\hyphenation{Renor-mali-za-tion}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={A Mechanized, Non-Circular Renormalization-Group Interface for Wilson Lattice Gauge Correlators (Version 2)},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{countermodel}[theorem]{Countermodel}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\hol}{\operatorname{hol}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{\Large\bfseries A Mechanized, Non-Circular Renormalization-Group Interface for Wilson Lattice Gauge Correlators:\\[0.25em]
+\large Asymptotically Free Non-Collapse, Generalized $r$-Staple Support Certification,\\
+and Exact Transfer-Matrix Obstructions}
+
+\author{Lluis Eriksson\\[0.3em]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{Version 2 --- December 8, 2026\\
+\small AIRR.SCIENCE Record \texttt{ARR-2026-0WG9YDY5BA9S3RF4} (superseding Version 1)}
+
+\begin{document}
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \put(22,115){\rotatebox{90}{\sffamily\bfseries\fontsize{14}{16}\selectfont\textcolor[rgb]{0.12,0.25,0.45}{AIRR.SCIENCE \textperiodcentered\ ARR-2026-0WG9YDY5BA9S3RF4 v2 [Mathematical Physics] 2026-12-08}}}%
+  }%
+}
+\maketitle
+
+\begin{abstract}
+Version~1 of this record (\texttt{ARR-2026-0WG9YDY5BA9S3RF4}) formalized a finite-torus renormalization-group (RG) interface for $\mathrm{SU}(N_c)$ Wilson two-plaquette correlators against an external Mathlib repository, diagnosing four specification traps (scalar relabeling, sink flows, per-volume constants, and depth-zero circularity). However, Version~1 suffered from five substantive structural defects: (i)~its fixed-$\beta$ universal-base quantification collapsed every pair $(2^n M_0, 2^n u)$ onto the $n=1$ slice $(2M_0', 2u')$ ($M_0'=2^{n-1}M_0$, $u'=2^{n-1}u$), rendering depths $n \ge 2$ and flow summability redundant; (ii)~at fixed strong coupling $|\beta|<\beta_0$, volume-uniform cluster bounds discharged both the infrared (IR) and ultraviolet (UV) clauses via the triangle inequality with zero RG cancellation; (iii)~its coupling recursion $g_{k+1} = g_k(1 - \beta_c g_k)$ decreased from UV to IR opposite to Yang--Mills asymptotic freedom and decoupled $g_k$ from $\beta$; (iv)~its gate omitted Borel measurability and boundedness ($L^\infty \subset L^2$) required by operational pullback transport, left intermediate remainder supports uncertified, and used bare unrenormalized straight-line decimation ($Z_k \equiv 1$) without quantifying staple smearing or perimeter/gap distortion; and (v)~it provided no gate witness and depended on an unbundled external monorepo.
+
+Version~2 replaces all external dependencies with a completely self-contained analytic and standalone zero-Mathlib Lean~4.36.0 development (38 audited theorems, \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float exact rational Python/SymPy suite (6 suites, 8/8 \texttt{pytest -W error}). We: (1)~prove Version~1's $n=1$ collapse as an explicit obstruction (Countermodel~5) and repair it via an asymptotically free UV-to-IR inverse-coupling trajectory $u_k(n) = u_{\mathrm{IR}} + b_0(n-k)$ ($\beta_0(n) = \beta_{\mathrm{IR}} + \gamma n$, $\gamma > 0$), proving domain injectivity (no depth slice $n \le n_0$ covers $n > n_0$), finite-depth strong-coupling exit, exact discrete one-loop recursion $g_{k+1}^2(1 - b_0 g_k^2) = g_k^2$ with strictly increasing UV-to-IR flow $g_k^2 < g_{k+1}^2$, exact rational uniform summability $\sum_{k=0}^{n-1} g_k(n)^{2p} \le \frac{1}{(p-1)b_0 u_{\mathrm{IR}}^{p-1}}$ for all integers $p \ge 2$, and a Triangle-Inequality Anti-Bypass Theorem proving that any non-vanishing continuum correlator forces genuine UV cross-scale cancellation; (2)~package bounded Borel-measurable class observables directly into the gate alongside typed wave-function renormalization $Z_k(n)$ ($Z_0 = 1$), and prove the generalized $r$-staple $k$-step support-cone separation bound $D_k^{(r)}(n,u) = 2^n(2u) - ((2r+1)2^k - 2r + 1)$ with sharp phase threshold $u \ge r+1$ ($M_0 \ge 4(r+1)$), exact bare sharpness at $r=0$, and intermediate remainder $R_k$ support certification for every $0 \le k < n$; (3)~establish a concrete exact-rational non-vacuity witness (Witness~W3) of the Version~2 gate yielding $|c_0^{(n)}(u)| \le \frac{3}{2}(1/2)^u$; and (4)~prove an exact closed-form transfer-matrix covariance identity for the periodic $\Z_2$ gauge ladder under literal two-link decimation, exhibiting an exact rational witness (Witness~W1, $T=\bigl(\begin{smallmatrix}5&2\\2&2\end{smallmatrix}\bigr)$, $N=16$, $L=8$) where unrenormalized decimation amplifies $c_2 / c_0 > 18$, proving quantitatively why wave-function renormalization or covariant smearing is structurally indispensable. No witness for four-dimensional $\mathrm{SU}(N_c)$ Wilson theory, no Ba{\l}aban single-scale estimate, no thermodynamic or continuum limit, and no Clay mass-gap claim is made or implied.
+\end{abstract}
+
+\section{Introduction and Summary of the Version 2 Upgrade}
+\label{sec:intro}
+
+The constructive renormalization-group (RG) programme for lattice gauge theories initiated by Ba{\l}aban~\cite{Balaban1987,Balaban1988a,Balaban1988b,Balaban1989} and exposited by Dimock~\cite{Dimock2013a,Dimock2013b,Dimock2014} (see~\cite{Chatterjee2019,Chatterjee2026} for modern probabilistic perspectives and~\cite{OsterwalderSeiler1978} for the strong-coupling foundation) decomposes a lattice correlation function at ultraviolet (UV) cutoff $a_n = 2^{-n}$ into an infrared (IR) effective correlator at unit scale plus a sum of per-scale UV remainders. Formalizing the \emph{interface} between the kinematic geometry of blocking maps and the analytic single-scale estimates inside a proof assistant raises a subtle specification problem: naive formal interfaces routinely admit degenerate, circular, or non-RG countermodels that discharge the advertised theorem without touching renormalization-group physics.
+
+Version~1 of this record (\texttt{ARR-2026-0WG9YDY5BA9S3RF4}) took a first adversarial step by identifying four specification loopholes---scalar relabeling, sink flows on measures, clamped scales with per-volume constants, and depth-zero circularity---and formalizing a concrete two-link decimation map $B_M$ with wrap-safe $\Z/N\Z$ support separation. However, critical mathematical audit of Version~1 exposed five structural failures that prevented Version~1 from fulfilling its stated role:
+
+\begin{enumerate}
+  \item \textbf{Multiscale collapse to $n=1$:} Version~1's gate fixed a bare coupling $\beta$ independently of depth $n$ and quantified uniformly over all bases $M_0 \ge 4$ and depths $n \ge 1$ for pairs $(N, t) = (2^n M_0, 2^n u)$ with $1 \le u \le M_0/4$. Because every such pair equals $(2^1 M_0', 2^1 u')$ with $M_0' = 2^{n-1} M_0 \ge 4$ and $u' = 2^{n-1} u \le M_0'/4$, the single-step $n=1$ slice already implied Version~1's entire conclusion, rendering depths $n \ge 2$ and marginal-flow summability redundant while forcing a single blocking step to carry full large-distance decay.
+  \item \textbf{Non-RG strong-coupling bypass:} At fixed small $|\beta| < \beta_0(d, N_c)$, standard volume-uniform exponential clustering~\cite{OsterwalderSeiler1978} bounded $|c_k(u)|$ and $|c_{k+1}(u)|$ exponentially in $2^n(2u) - 2^k - 1$, discharging both (IR) and (UV) via the trivial triangle inequality $|R_k(u)| \le |c_k(u)| + |c_{k+1}(u)|$ with zero RG cancellation.
+  \item \textbf{Inverted coupling flow and $\beta$-decoupling:} Version~1's logistic recursion $g_{k+1} = g_k(1 - \beta_c g_k)$ decreased monotonically from UV ($k=0$) to IR ($k=n$)---opposite to Yang--Mills asymptotic freedom---and had no functional link to bare $\beta$.
+  \item \textbf{Unpackaged regularity, uncertified intermediate remainders, and unrenormalized decimation:} Version~1's gate omitted the measurability and boundedness ($L^\infty \subset L^2$) hypotheses required by pushforward transport, left intermediate remainders $R_k$ ($k<n$) without support certification, included an unused non-vanishing clause `(NZ)` that rejected legitimate fixed points, and ignored both staple-smearing support expansion and perimeter/gap distortion under bare unrenormalized decimation ($Z_k \equiv 1$).
+  \item \textbf{Zero witnesses and external repository dependence:} Version~1 produced no witness of any gate and relied on an external multi-thousand-job Mathlib monorepo unavailable inside the paper bundle.
+\end{enumerate}
+
+Version~2 resolves all five defects in a completely self-contained manuscript backed by a standalone zero-Mathlib Lean~4.36.0 development (\texttt{lean/WilsonRGInterface.lean}, 38 audited theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{-DwarningAsError=true}) and an AST-audited zero-float exact rational Python/SymPy suite (\texttt{src/exact\_verify.py}, 6 suites, 8/8 \texttt{pytest -W error}). Sibling formalizations in our sovereign archive cover strong-coupling cluster expansions~\cite{ErikssonClusterAreaLaw2026}, polymer tree majorants~\cite{ErikssonPolymerTrees2026}, exact two-dimensional $\mathrm{SU}(2)$ Yang--Mills~\cite{Eriksson2DYM2026}, and $\mathrm{SU}(2)$ crossing Ward descent~\cite{ErikssonCrossingDescent2026}; the present paper is completely self-contained and depends on none of them.
+
+\paragraph{Standing scope and honesty boundary.}
+We maintain strict transparency regarding what is and is not proved. All 38 algebraic, combinatorial, metric, support-cone, adversarial, finite-space pushforward, asymptotically free summability, gate-soundness, and rational transfer-matrix theorems are machine-checked in standalone Lean~4.36.0 (Table~\ref{tab:formalization-boundary}). The continuous compact-Lie-group ($\mathrm{SU}(N_c)$) Borel measurability and pushforward $L^\infty \subset L^2$ covariance transport propositions are proved analytically in full detail in Section~\ref{sec:continuous-measure}. We provide an explicit exact-rational non-vacuity witness (Witness~W3) of the Version~2 gate and an exact concrete $\Z_2$ gauge-ladder transfer-matrix witness (Witness~W1). \textbf{No witness is proved for four-dimensional $\mathrm{SU}(N_c)$ Wilson lattice gauge theory}, no Ba{\l}aban single-scale analytic estimate is proved, no thermodynamic or continuum limit of interacting 4D gauge theory is claimed, and no progress toward the Clay Yang--Mills mass-gap problem is asserted or implied.
+
+\section{Six Adversarial Obstructions and Typed Repairs}
+\label{sec:adversarial}
+
+To make the specification architecture auditable from first principles, we formalize all six adversarial loopholes---retaining the four classical traps from Version~1 (now proved cleanly in standalone Lean~4.36.0) and adding the two structural obstructions that defeated Version~1 itself. Throughout this section, we work over an ordered field $F$ (instantiated concretely on $\Q$ in Lean~4 and applicable verbatim to $\R$) with exponential decay expressed via a base $q \in (0, 1)$, corresponding to $q = e^{-m}$ with mass $m = -\ln q > 0$.
+
+\begin{countermodel}[Scalar relabeling]
+\label{cm:relabeling}
+\textup{(Lean: \texttt{countermodel1\_scalar\_relabeling}.)} Suppose a correlator $c : \N \to F$ already satisfies $|c(t)| \le a q^t$ ($a \ge 0$, $q \in (0,1)$). Setting $R_{t,0} := a q^t$, $R_{t,k} := 0$ ($k \ge 1$), and $c_{\mathrm{IR}}(t) := c(t) - a q^t$ satisfies $c(t) = c_{\mathrm{IR}}(t) + R_{t,0}$ with $|c_{\mathrm{IR}}(t)| \le 2a q^t$ and $|R_{t,0}| \le a q^t$. Any interface that quantifies freely over $(c_{\mathrm{IR}}, R)$ has zero RG content.
+\end{countermodel}
+
+\begin{countermodel}[Sink flows on measures]
+\label{cm:sink}
+\textup{(Lean: \texttt{countermodel2\_sink\_flow\_trivial}.)} If an interface quantifies over arbitrary measure-preserving maps $B : \mathcal{A}_{2M} \to \mathcal{A}_M$, the constant map $\mathrm{sink}(A) := A_0$ pushes every probability measure to the Dirac mass $\delta_{A_0}$, forcing every truncated two-observable correlator $O_1(A_0) O_2(A_0) - O_1(A_0) O_2(A_0) = 0$ identically after one step.
+\end{countermodel}
+
+\begin{countermodel}[Per-volume constants are vacuous]
+\label{cm:pervol}
+\textup{(Lean: \texttt{countermodel3\_per\_volume\_vacuous}.)} For every finite torus size $N \ge 1$, every decay base $q > 0$, and \emph{every} function $c : \N \to F$, setting $C(N) := \max_{0 \le t < N} |c(t)| / q^t$ yields $|c(t)| \le C(N) q^t$ for all $t < N$. Hence quantifier order $\forall N\,\exists C(N)$ is contentless; constants must be quantified \emph{before} volume $M_0$ and depth $n$.
+\end{countermodel}
+
+\begin{countermodel}[Depth-zero circularity and odd-separation obstruction]
+\label{cm:depth0}
+\textup{(Lean: \texttt{countermodel4\_odd\_dyadic\_needs\_depth\_zero}.)} If a gate includes depth $n = 0$, the terminal clause at $k_T(0) = 0$ hypothesizes the unblocked physical correlator bound directly. Moreover, an odd separation $t = 2j + 1$ admits a dyadic factorization $t = 2^n u$ if and only if $n = 0$. Therefore any strictly positive-depth tower ($n \ge 1$, $k_T(n) = n$) excludes circularity in its type while necessarily restricting to dyadic separations $2^n u$ unless external interpolation hypotheses are added.
+\end{countermodel}
+
+\begin{countermodel}[Version~1 fixed-$\beta$ multiscale collapse to $n = 1$]
+\label{cm:v1collapse}
+\textup{(Lean: \texttt{countermodel5\_v1\_n1\_collapse}.)} In Version~1's gate, $\beta$ was held fixed while $(M_0, n, u)$ ranged over $M_0 \ge 4$, $n \ge 1$, $1 \le u \le M_0/4$, targeting $(N, t) = (2^n M_0, 2^n u)$. For every such triple, setting $M_0' := 2^{n-1} M_0$ and $u' := 2^{n-1} u$ satisfies
+\[
+  M_0' \ge 4, \qquad 1 \le u', \qquad 4u' \le M_0', \qquad 2^1 M_0' = 2^n M_0, \qquad 2^1 u' = 2^n u.
+\]
+Hence every target pair $(N, t)$ already lies in the $n=1$ slice at the same coupling $\beta$: Version~1's multi-step depths $n \ge 2$ and marginal-flow summability played no logical role in reaching its conditional decay conclusion, and its $n=1$ (IR) clause already hypothesized arbitrarily long-range decay after a single blocking step.
+\end{countermodel}
+
+\begin{theorem}[Version~2 Domain Injectivity, Strong-Coupling Exit, and Triangle-Inequality Anti-Bypass]
+\label{thm:v2-antibypass}
+Fix an asymptotically free one-loop inverse-coupling trajectory $u_k(n) := u_{\mathrm{IR}} + b_0(n - k)$ ($u_{\mathrm{IR}} > 0$, $b_0 > 0$), running squared coupling $g_k(n)^2 := u_k(n)^{-1}$, and bare lattice coupling $\beta_0(n) := \beta_{\mathrm{IR}} + \gamma n$ ($\gamma > 0$, e.g.\ $\beta_0(n) = 2 N_c u_0(n)$).
+\begin{enumerate}
+  \item \textbf{Domain injectivity / non-collapse} (\texttt{v2\_domain\_injective\_no\_collapse}): The map
+  \[
+    (M_0, n, u) \longmapsto \bigl(2^n M_0,\; \beta_{\mathrm{IR}} + \gamma n,\; 2^n u\bigr)
+  \]
+  is strictly injective on $\N^3$. In particular, no bounded-depth slice $n \le n_0$ (and certainly not $n = 1$) can cover any depth $n > n_0$.
+  \item \textbf{Finite-depth strong-coupling exit} (\texttt{v2\_strong\_coupling\_exit}): For every finite strong-coupling radius $\beta_{\mathrm{sc}} \in \Q$, there exists $n_0 \in \N$ (explicitly $n_0 = \lfloor |(\beta_{\mathrm{sc}} - \beta_{\mathrm{IR}})/\gamma| \rfloor + 1$ in reduced form) such that $\beta_0(n) > \beta_{\mathrm{sc}}$ for all $n \ge n_0$. Thus fixed-radius strong-coupling cluster expansions~\cite{OsterwalderSeiler1978} cannot discharge the trajectory uniformly in $n$.
+  \item \textbf{Triangle-inequality anti-bypass} (\texttt{v2\_triangle\_inequality\_anti\_bypass}): Fix $u \in \N$, $p = m + 2 \ge 2$, $C_2 \ge 0$, $q_0 \ge 0$, and suppose a continuum-scaled correlator remains non-vanishing at physical IR separation $u$: $|c_0^{(n)}(u)| \ge \delta_0 > 0$ for all $n \ge 1$. Then it is \emph{impossible} for the trivial triangle-inequality bound
+  \[
+    |c_0^{(n)}(u)| + |c_1^{(n)}(u)| \le C_2\, q_0^u\, g_0(n)^{2p}
+  \]
+  to hold for all $n \ge 1$. Consequently, any non-trivial witness of the Version~2 UV clause $|c_0^{(n)}(u) - c_1^{(n)}(u)| \le C_2 q_0^u g_0(n)^{2p}$ must exhibit genuine UV cross-scale cancellation $|c_0^{(n)}(u) - c_1^{(n)}(u)| / |c_0^{(n)}(u)| = O(n^{-p}) \to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) From $\beta_{\mathrm{IR}} + \gamma n_1 = \beta_{\mathrm{IR}} + \gamma n_2$ and $\gamma > 0$, additive and multiplicative cancellation give $n_1 = n_2$; then $2^{n_1} > 0$ cancels from $2^{n_1} M_1 = 2^{n_1} M_2$ and $2^{n_1} u_1 = 2^{n_1} u_2$.
+(2) By the exact rational Archimedean bound $q < |q_{\mathrm{num}}| + 1$ applied to $q = (\beta_{\mathrm{sc}} - \beta_{\mathrm{IR}})/\gamma$, every $n \ge n_0$ satisfies $q < n$, whence $\beta_{\mathrm{sc}} < \beta_{\mathrm{IR}} + \gamma n$.
+(3) Put $B := C_2 q_0^u / \delta_0$ and $M := \max(1, B)$. By~(2) with $\beta_{\mathrm{IR}} = u_{\mathrm{IR}}$ and $\gamma = b_0$, choose $n \ge 1$ such that $U := u_0(n) = u_{\mathrm{IR}} + b_0 n > M$. Since $U > 1$ and $p \ge 2$, we have $U^p \ge U > M \ge B$, so $C_2 q_0^u g_0(n)^{2p} = C_2 q_0^u / U^p < \delta_0 \le |c_0^{(n)}(u)| \le |c_0^{(n)}(u)| + |c_1^{(n)}(u)|$, contradicting the triangle-inequality bound.
+\end{proof}
+
+\section{Asymptotically Free One-Loop Flow and Exact Uniform Summability}
+\label{sec:af-flow}
+
+To match physical Yang--Mills scaling (fixing Version~1's inverted flow), a fine lattice of spacing $a_n = 2^{-n}$ and side $N_n = 2^n M_0$ carries $n$ UV-to-IR blocking steps $k = 0, 1, \dots, n$, moving from weak UV coupling $g_0(n)^2 = (u_{\mathrm{IR}} + b_0 n)^{-1} \to 0$ up to a fixed IR scale coupling $g_n(n)^2 = u_{\mathrm{IR}}^{-1}$ on the coarse IR box of side $M_0$.
+
+\begin{theorem}[Asymptotically free one-loop flow and exact rational uniform summability]
+\label{thm:af-flow}
+Let $u_{\mathrm{IR}} > 0$ and $b_0 > 0$, and define $u_k(n) := u_{\mathrm{IR}} + b_0(n-k)$ and $g_k(n)^2 := u_k(n)^{-1}$ for $0 \le k \le n$. Then:
+\begin{enumerate}
+  \item (\texttt{invCoupling\_pos}, \texttt{af\_coupling\_sq\_pos}) $u_k(n) > 0$ and $g_k(n)^2 > 0$ for all $k \le n$.
+  \item (\texttt{af\_coupling\_sq\_strictMono\_uv\_to\_ir}) For every $k < n$, $g_k(n)^2 < g_{k+1}(n)^2$: the running coupling strictly \emph{increases} from UV to IR.
+  \item (\texttt{af\_coupling\_one\_loop\_recursion}) For every $k < n$, $g_k(n)^2$ satisfies the exact discrete one-loop beta-function recursion
+  \[
+    g_{k+1}(n)^2 \bigl(1 - b_0 g_k(n)^2\bigr) = g_k(n)^2, \qquad\text{i.e.}\qquad g_{k+1}(n)^2 = \frac{g_k(n)^2}{1 - b_0 g_k(n)^2}.
+  \]
+  \item (\texttt{af\_step\_telescoping\_bound}) For all $a > b > 0$ and every integer $p = m + 2 \ge 2$,
+  \[
+    \frac{1}{a^p} \le \frac{1}{(p-1)b}\left(\frac{1}{(a-b)^{p-1}} - \frac{1}{a^{p-1}}\right).
+  \]
+  \item (\texttt{af\_coupling\_pow\_sum\_bound}) For every integer $p = m + 2 \ge 2$ and every depth $n \ge 1$,
+  \[
+    \sum_{k=0}^{n-1} \bigl(g_k(n)^2\bigr)^p \le \frac{1}{(p-1) b_0}\left(\frac{1}{u_{\mathrm{IR}}^{p-1}} - \frac{1}{(u_{\mathrm{IR}} + b_0 n)^{p-1}}\right) < \frac{1}{(p-1) b_0 u_{\mathrm{IR}}^{p-1}},
+  \]
+  uniformly in all depths $n \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(1)--(3) follow directly from $u_k(n) - b_0 = u_{k+1}(n) > 0$. For~(4), we first prove by induction on $m = p - 2 \ge 0$ that $(m+1) b (a-b)^{m+1} \le a \bigl(a^{m+1} - (a-b)^{m+1}\bigr)$: the base $m=0$ is $b(a-b) \le ab$, and the inductive step uses the exact identity $a^{m+2} - (a-b)^{m+2} = a(a^{m+1} - (a-b)^{m+1}) + b(a-b)^{m+1}$ together with $0 < a - b < a$. Dividing by $(m+1) b a^{m+2} (a-b)^{m+1} > 0$ gives~(4). For~(5), reversing the index via $j = n - 1 - k$ yields $\sum_{k=0}^{n-1} g_k(n)^{2p} = \sum_{j=0}^{n-1} (u_{\mathrm{IR}} + b_0(j+1))^{-p}$; applying~(4) to $a = u_{\mathrm{IR}} + b_0(j+1)$ and $b = b_0$ telescopes identically to $\frac{1}{(p-1)b_0}\bigl(u_{\mathrm{IR}}^{-(p-1)} - (u_{\mathrm{IR}} + b_0 n)^{-(p-1)}\bigr)$, and dropping the negative tail gives the depth-uniform cap.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_af_flow_and_noncollapse.pdf}
+  \caption{(a)~Comparison between Version~2's asymptotically free running coupling $g_k(8)^2 = (2 + (8-k))^{-1}$ (strictly increasing UV$\to$IR) and Version~1's inverted logistic flow, alongside the cumulative partial sums $\sum_{k=0}^{n-1} g_k(n)^4$ bounded uniformly below $(b_0 u_{\mathrm{IR}})^{-1} = 1/2$ (Theorem~\ref{thm:af-flow}). (b)~Parameter plane $(\log_2 N, \beta)$ showing Version~1's fixed-$\beta$ collapse onto the $n=1$ slice versus Version~2's injective trajectories escaping any finite strong-coupling ball $\beta \le \beta_{\mathrm{sc}}$ (Theorem~\ref{thm:v2-antibypass}).}
+  \label{fig:af-noncollapse}
+\end{figure}
+
+\section{Concrete Lattice Decimation, Gauge Covariance, and Generalized \texorpdfstring{$r$}{r}-Staple Support Geometry}
+\label{sec:geometry}
+
+\subsection{Algebraic decimation and \texorpdfstring{$k$}{k}-fold gauge covariance}
+
+Fix dimension $d \ge 2$, torus side $N \ge 1$, and an arbitrary group $(G, \cdot, 1, (\cdot)^{-1})$. A gauge configuration is a map $A : (\Z/N\Z)^d \times \{0,\dots,d-1\} \to G$; a local gauge transformation $g : (\Z/N\Z)^d \to G$ acts by $(g \triangleright A)(x, \mu) := g(x)\, A(x, \mu)\, g(x + e_\mu)^{-1}$. The oriented plaquette holonomy is
+\[
+  \hol(A; x, \mu, \nu) := A(x,\mu)\, A(x+e_\mu,\nu)\, A(x+e_\nu,\mu)^{-1}\, A(x,\nu)^{-1}.
+\]
+For even fine torus size $2M$, the even-sublattice embedding $\iota(y) := 2y \bmod 2M$ defines the concrete two-link decimation map $B_M : \mathcal{A}_{2M} \to \mathcal{A}_M$,
+\[
+  (B_M A)(y, \mu) := A(2y, \mu)\, A(2y + e_\mu, \mu).
+\]
+Defining tower sizes recursively by $\mathrm{sz}(M_0, 0) = M_0$, $\mathrm{sz}(M_0, m+1) = 2\,\mathrm{sz}(M_0, m)$ yields a cast-free $k$-fold composition $B^{(k)} : \mathcal{A}_{\mathrm{sz}(M_0, m+k)} \to \mathcal{A}_{\mathrm{sz}(M_0, m)}$ and embedding $\iota^{(k)}$.
+
+\begin{proposition}[Concrete gauge covariance and 8-edge loop expansion]
+\label{prop:decimation}
+For every group $G$, dimension $d \ge 2$, and torus size $M \ge 1$:
+\begin{enumerate}
+  \item (\texttt{holonomy\_gauge\_covariant}, \texttt{class\_observable\_gauge\_invariant}) $\hol(g \triangleright A; x, \mu, \nu) = g(x)\,\hol(A; x, \mu, \nu)\,g(x)^{-1}$, so any class function $f(h u h^{-1}) = f(u)$ defines a strictly gauge-invariant plaquette observable $O_p(A) = f(\hol(A; p))$.
+  \item (\texttt{coarseEmbed\_shift\_wrap}, \texttt{blockMap\_local}, \texttt{blockMap\_gauge\_covariant}) $\iota(y + e_\mu \bmod M) = \iota(y) + 2 e_\mu \bmod 2M$; $(B_M A)(y, \mu)$ depends only on the two fine edges $(2y,\mu)$ and $(2y+e_\mu,\mu)$; and $B_M(g \triangleright A) = (g \circ \iota) \triangleright (B_M A)$.
+  \item (\texttt{blockMap\_plaquette\_8edge}, \texttt{iteratedBlockMap\_gauge\_covariant}) $\hol(B_M A; y, \mu, \nu)$ equals the ordered 8-edge Wilson loop around the $2 \times 2$ fine square rooted at $2y$, and for every $k \ge 0$, $B^{(k)}(g \triangleright A) = (g \circ \iota^{(k)}) \triangleright B^{(k)}(A)$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Wrap-safe \texorpdfstring{$\Z/N\Z$}{Z/NZ} metric and generalized \texorpdfstring{$r$}{r}-staple support certification}
+
+Let $d_N(a, b) := \min(|a' - b'|, N - |a' - b'|)$ ($a' = a \bmod N$, $b' = b \bmod N$) be the periodic Lee metric on $\Z/N\Z$ (\texttt{periodicDist\_symm}, \texttt{periodicDist\_triangle}). Two plaquettes $p, q$ on $(\Z/N\Z)^d$ \emph{touch} ($p \sim q$) if they share a positive boundary edge; $\dist_N(p, q)$ is the shortest touch-walk length. Every boundary edge $(w, \alpha)$ of a plaquette $p = (y, \mu, \nu)$ satisfies $w_0 \in \{y_0, (y_0 + 1) \bmod N\}$, so the wrap-safe $e_0$-potential $\Phi(p) := y_0$ is $1$-Lipschitz along every touch step: $p \sim q \implies d_N(\Phi(p), \Phi(q)) \le 1$ (\texttt{touch\_step\_potential\_le\_one}). Consequently, on the canonical $(e_0, e_1)$-plaquette family $P_t^N := (t e_0 \bmod N, e_0, e_1)$, we obtain $\dist_N(P_0^N, P_t^N) = t$ whenever $2t \le N$ (\texttt{canonicalPlaquette\_dist\_eq}) and exact doubling $\dist_{2M}(P_0^{2M}, P_{2t}^{2M}) = 2\,\dist_M(P_0^M, P_t^M)$ (\texttt{canonicalPlaquette\_dist\_doubles}).
+
+To address Version~1's limitation to bare un-smeared decimation, consider any local gauge-covariant blocking family of transverse \emph{staple-smearing radius} $r \in \N$: bare two-link decimation corresponds to $r = 0$, whereas one-step APE/stout or Ba{\l}aban-type covariant blocking kernels averaging over parallel transport paths within transverse excursion $\le r$ lattice units around each doubled link expand an $e_0$-coordinate interval $[a, b]$ at one step to $[2a - r,\, 2b + r]$. (We note explicitly that for compact non-Abelian $\mathrm{SU}(N_c)$, realizing a smeared covariant kernel inside the group requires a gauge-covariant projection such as polar decomposition on the non-singular open set; the discrete support-cone geometry below depends strictly on the locality stencil $r$.)
+
+\begin{theorem}[Generalized $r$-staple support cone, phase threshold, bare sharpness, and intermediate remainders]
+\label{thm:rstaple}
+Fix $r \in \N$, $d \ge 2$, $n \ge 1$, $M_0 \ge 4(r+1)$, and $N = 2^n M_0$. Starting from the canonical stage-$k$ plaquette $P_\tau^{2^{n-k}M_0}$ ($e_0$-interval $[\tau, \tau+1]$), iterate the $r$-staple support recurrence $a_{j+1} = 2 a_j - r$, $b_{j+1} = 2 b_j + r$. Then:
+\begin{enumerate}
+  \item \textbf{Closed-form support cone} (\texttt{rStaple\_support\_interval\_closed\_form}):
+  \[
+    [a_k(\tau),\, b_k(\tau)] = \bigl[2^k \tau - r(2^k - 1),\; 2^k(\tau + 1) + r(2^k - 1)\bigr].
+  \]
+  \item \textbf{Wrap-safe $k$-step separation bound} (\texttt{rStaple\_kStep\_separation\_lower}): For every $0 \le k \le n$ and every $u$ in the $r$-staple window $r + 1 \le u \le M_0 / 4$, any fine plaquettes $p, q$ on $\Lambda_N$ touching the $k$-step $r$-staple pullback supports of $P_0^{2^{n-k}M_0}$ and $P_{2^{n-k}(2u)}^{2^{n-k}M_0}$ satisfy
+  \[
+    \dist_N(p, q) \ge D_k^{(r)}(n, u) := 2^n(2u) - \bigl((2r + 1)2^k - 2r + 1\bigr) \ge 2^n(2u - 2r - 1) + 2r - 1 > 0.
+  \]
+  \item \textbf{Sharpness of the $r$-staple phase threshold} (\texttt{rStaple\_overlap\_counterexample\_below\_threshold}): For every $r \ge 1$, setting $u = r$ gives $D_n^{(r)}(n, r) = -2^n + 2r - 1 \le 0$ whenever $2^n \ge 2r$. Thus $u \ge r + 1$ (forcing $M_0 \ge 4(r+1)$) is the exact non-overlap threshold across all depths $n \ge 1$.
+  \item \textbf{Exact bare sharpness} (\texttt{bare\_kStep\_separation\_sharp}): For $r = 0$, the bound $D_k^{(0)}(n, u) = 2^n(2u) - (2^k + 1)$ is attained identically by the explicit pair $q = P_{2^k}^N$ and $q' = P_{2^n(2u) - 1}^N$.
+  \item \textbf{Intermediate remainder support certification} (\texttt{intermediate\_remainder\_separation\_pos}): Discharging Version~1's open item~\S8.5, for every intermediate scale $0 \le k < n$, the stage-$k$ support envelope embeds inside the stage-$(k+1)$ envelope; hence every pair of fine plaquettes touching the combined left support $S_k^{(r)}(0) \cup S_{k+1}^{(r)}(0)$ and combined right support $S_k^{(r)}(2^{n-k}\cdot 2u) \cup S_{k+1}^{(r)}(2^{n-k-1}\cdot 2u)$ of the remainder $R_k(u) = c_k(u) - c_{k+1}(u)$ satisfies
+  \[
+    \dist_N(p, q) \ge D_{k+1}^{(r)}(n, u) = 2^n(2u) - \bigl((2r+1)2^{k+1} - 2r + 1\bigr) > 0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Measure Transport, Packaged Regularity, and the Version~2 Gate}
+\label{sec:continuous-measure}
+
+\subsection{Continuous compact-group measure transport vs.\ finite-space Lean certification}
+
+To eliminate Version~1's measurability and integrability gaps completely, we package observable regularity directly into the interface.
+
+\begin{definition}[Packaged bounded measurable class observable]
+\label{def:bmc}
+For a compact Lie group $G$ (e.g.\ $\mathrm{SU}(N_c)$ equipped with its Borel $\sigma$-algebra $\mathcal{B}(G)$ and normalized Haar probability measure $\mu_H$), let $\mathcal{F}_{\mathrm{bmc}}(G)$ denote the class of functions $f : G \to \R$ that are (i)~Borel-measurable, (ii)~conjugation-invariant ($f(h u h^{-1}) = f(u)$), and (iii)~uniformly bounded ($\|f\|_\infty := \sup_{u \in G} |f(u)| \le M_f < \infty$). In our standalone Lean~4 formalization, the corresponding finite-group/rational structure is \texttt{BoundedObs G}.
+\end{definition}
+
+\begin{proposition}[Analytic continuous-group pushforward transport; paper-level]
+\label{prop:continuous-transport}
+Let $G$ be a compact Lie group, $d \ge 2$, $N = 2^n M_0$, $\beta \in \R$, and $\mu_{N,\beta}^W$ the Wilson Gibbs Borel probability measure on $\mathcal{A}_N(G) = G^{E_N}$ with density proportional to $\exp(-\beta \sum_p \operatorname{Re}\Tr(I - \hol(A; p)))$ against $\mu_H^{\otimes |E_N|}$. Fix $f \in \mathcal{F}_{\mathrm{bmc}}(G)$ with $\|f\|_\infty \le M_f$, and let $B^{(k)} : \mathcal{A}_{2^n M_0}(G) \to \mathcal{A}_{2^{n-k}M_0}(G)$ be any continuous (e.g.\ bare two-link $r=0$) gauge-covariant blocking composition, with pushforward $\mu^{(k)} := (B^{(k)})_* \mu_{N,\beta}^W$. Then:
+\begin{enumerate}
+  \item $B^{(k)}$ is continuous, hence Borel-measurable, and $\mu^{(k)}$ is a Borel probability measure on $\mathcal{A}_{2^{n-k}M_0}(G)$.
+  \item Every stage-$k$ plaquette observable $O_p(A') := f(\hol(A'; p))$ and its pullback $O_p \circ B^{(k)}$ are Borel-measurable and uniformly bounded by $M_f$, hence belong to $L^\infty(\mu^{(k)}) \subset L^2(\mu^{(k)})$ and $L^\infty(\mu_{N,\beta}^W) \subset L^2(\mu_{N,\beta}^W)$ with $|\Cov_{\mu^{(k)}}(O_p, O_q)| \le 2 M_f^2$.
+  \item By the change-of-variables formula for pushforward measures, all three terms of the truncated correlator transport identically:
+  \begin{align*}
+    \Cov_{\mu^{(k)}}(O_p, O_q)
+    &= \int (O_p \circ B^{(k)})(O_q \circ B^{(k)})\,d\mu_{N,\beta}^W \\
+    &\qquad - \left(\int (O_p \circ B^{(k)})\,d\mu_{N,\beta}^W\right)\left(\int (O_q \circ B^{(k)})\,d\mu_{N,\beta}^W\right).
+  \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Group multiplication and inversion on a Lie group $G$ are smooth, hence continuous; finite products and compositions of continuous coordinate maps ($B^{(k)}$ and $\hol(\cdot; p)$) are continuous, therefore Borel-measurable. Since $B^{(k)}$ is Borel-measurable, $\mu^{(k)}(\mathcal{A}_{2^{n-k}M_0}) = \mu_{N,\beta}^W(\mathcal{A}_{2^n M_0}) = 1$. Because $f$ is Borel-measurable and bounded by $M_f$, $O_p$, $O_p \circ B^{(k)}$, and their pairwise products are Borel-measurable and bounded by $M_f$ and $M_f^2$ respectively; on a probability space every bounded measurable function is in $L^1 \cap L^2$, with zero Bochner-integral ambiguity. Applying $\int h\,d(B^{(k)})_*\mu = \int (h \circ B^{(k)})\,d\mu$ to the three bounded measurable integrands $O_p O_q$, $O_p$, and $O_q$ yields~(3).
+\end{proof}
+
+For finite configuration spaces (such as $\Z_2$ or $\Z_m$ lattice gauge theories on any finite torus), the exact rational counterpart of Proposition~\ref{prop:continuous-transport} is machine-checked directly in Lean~4 (\texttt{finitePushforward\_isProb\_and\_cov\_transport}).
+
+\subsection{Wave-function-renormalized telescoping and Version~2 gate soundness}
+
+As we demonstrate quantitatively in Section~\ref{sec:witnesses}, unrenormalized straight-line decimation ($Z_k \equiv 1$) mixes UV perimeter self-energy damping with gap-shortening amplification. To accommodate wave-function renormalization cleanly without introducing gameability at $k = 0$, we fix $Z_0(M_0, n) = 1$ and define the scale-$k$ renormalized correlator $c_k^{(Z)}(u) := Z_k(M_0, n)^{-2} c_k(u)$ and step remainder $R_k^{(Z)}(u) := c_k^{(Z)}(u) - c_{k+1}^{(Z)}(u)$. Because $Z_0 = 1$, exact telescoping recovers the \emph{unrenormalized} physical correlator $c_0(u) = c_n^{(Z)}(u) + \sum_{k=0}^{n-1} R_k^{(Z)}(u)$ (\texttt{wf\_renormalized\_telescoping}).
+
+\begin{definition}[Version~2 Asymptotically Free Multiscale RG Gate; Lean: \texttt{AFMultiscaleRGGate}]
+\label{def:af-gate}
+Fix staple radius $r \in \N$, packaged observable $f \in \mathcal{F}_{\mathrm{bmc}}(G)$ (resp.\ \texttt{BoundedObs}), and a correlator tower $c_{M_0, n, k}(u)$ indexed by IR box $M_0 \ge 4(r+1)$, UV depth $n \ge 1$, scale $0 \le k \le n$, and physical IR separation $u \in [r+1, \lfloor M_0/4 \rfloor]$ (fine torus $N = 2^n M_0$, bare coupling $\beta_0(n) = \beta_{\mathrm{IR}} + \gamma n$, fine separation $2^n u$). The gate holds iff there exist $u_{\mathrm{IR}} > 0$, $b_0 > 0$, $C_1, C_2 \ge 0$, $q_{\mathrm{IR}}, q_{\mathrm{UV}} \in (0, 1)$ (i.e.\ $e^{-\varepsilon}, e^{-c_0}$), integer order $p = m + 2 \ge 2$, and scale normalizations $Z_{M_0, n}(k) \neq 0$ with $Z_{M_0, n}(0) = 1$---with $(u_{\mathrm{IR}}, b_0, C_1, C_2, q_{\mathrm{IR}}, q_{\mathrm{UV}}, p)$ quantified \emph{before} all $(M_0, n, u)$---such that for every $M_0 \ge 4(r+1)$, $n \ge 1$, and $r + 1 \le u \le M_0/4$:
+\begin{align*}
+  \text{(IR)} &\quad \bigl|c_{M_0, n, n}^{(Z)}(u)\bigr| \le C_1\, q_{\mathrm{IR}}^u, \\
+  \text{(UV)} &\quad \bigl|R_{M_0, n, k}^{(Z)}(u)\bigr| \le C_2\, q_{\mathrm{UV}}^u\, \bigl(g_k(n)^2\bigr)^p \qquad (\forall\, 0 \le k < n).
+\end{align*}
+(Note: Version~1's redundant and fixed-point-breaking \texttt{(NZ)} clause is removed; non-degeneracy is verified separately on witnesses and via Theorem~\ref{thm:v2-antibypass}(3).)
+\end{definition}
+
+\begin{theorem}[Version~2 Gate Soundness]
+\label{thm:gate-soundness}
+\textup{(Lean: \texttt{af\_multiscale\_gate\_soundness}.)} Under Definition~\ref{def:af-gate}, for every base $M_0 \ge 4(r+1)$, every UV depth $n \ge 1$, and every physical IR separation $u \in [r+1, \lfloor M_0/4 \rfloor]$, the unrenormalized physical correlator satisfies
+\begin{align*}
+  \bigl|c_{M_0, n, 0}(u)\bigr|
+  &\le \left(C_1 + \frac{C_2}{(p - 1)\, b_0\, u_{\mathrm{IR}}^{p-1}}\right) \max(q_{\mathrm{IR}}, q_{\mathrm{UV}})^u \\
+  &= \left(C_1 + \frac{C_2}{(p - 1)\, b_0\, u_{\mathrm{IR}}^{p-1}}\right) e^{-\min(\varepsilon, c_0) u}.
+\end{align*}
+Simultaneously, both the terminal IR object $c_{M_0, n, n}^{(Z)}(u)$ and every intermediate remainder $R_{M_0, n, k}^{(Z)}(u)$ ($0 \le k < n$) are operationally support-certified with positive fine touch-walk separation $D_n^{(r)}(n, u) > 0$ and $D_{k+1}^{(r)}(n, u) > 0$ (Theorem~\ref{thm:rstaple}), the domain $(M_0, n, u)$ is strictly non-collapsing, and non-vanishing continuum correlators cannot bypass \textup{(UV)} by the triangle inequality (Theorem~\ref{thm:v2-antibypass}).
+\end{theorem}
+
+\begin{proof}
+By \texttt{wf\_renormalized\_telescoping}, $c_{M_0, n, 0}(u) = c_{M_0, n, n}^{(Z)}(u) + \sum_{k=0}^{n-1} R_{M_0, n, k}^{(Z)}(u)$. Setting $q_* := \max(q_{\mathrm{IR}}, q_{\mathrm{UV}})$, the triangle inequality together with~(IR), (UV), and Theorem~\ref{thm:af-flow}(5) gives
+\[
+  |c_{M_0, n, 0}(u)| \le C_1 q_*^u + C_2 q_*^u \sum_{k=0}^{n-1} \bigl(g_k(n)^2\bigr)^p \le \left(C_1 + \frac{C_2}{(p-1) b_0 u_{\mathrm{IR}}^{p-1}}\right) q_*^u. \qedhere
+\]
+\end{proof}
+
+\section{Exact Witnesses: Non-Vacuity and the Concrete \texorpdfstring{$\Z_2$}{Z2} Gauge Ladder}
+\label{sec:witnesses}
+
+Version~1 provided no witness of any gate. We supply two complementary, exact-rational, machine-checked witnesses: a non-collapsing satisfiability witness for Definition~\ref{def:af-gate} (Witness~W3), and a concrete gauge-invariant $\Z_2$ lattice gauge ladder under literal two-link decimation (Witness~W1) that proves an exact closed-form transfer-matrix covariance law and exposes unrenormalized perimeter/gap distortion.
+
+\subsection{Witness~W3: Exact rational non-vacuity of the Version~2 gate}
+
+\begin{proposition}[Constructive satisfiability witness]
+\label{prop:w3}
+\textup{(Lean: \texttt{concrete\_af\_gate\_witness}.)} Define the exact rational asymptotically free correlator tower ($r = 0$, $u_{\mathrm{IR}} = 2$, $b_0 = 1$, $p = 2$, $q_{\mathrm{IR}} = q_{\mathrm{UV}} = 1/2$, $Z \equiv 1$):
+\[
+  c_{M_0, n, k}^{\mathrm{W3}}(u) := \left(\frac{1}{2}\right)^u \left(1 + \sum_{j=1}^{n-k} \frac{1}{(2 + j)^2}\right).
+\]
+Then $c^{\mathrm{W3}}$ satisfies every clause of \texttt{AFMultiscaleRGGate} with $C_1 = C_2 = 1$, non-zero UV remainders $R_k(u) = (1/2)^u (2 + n - k)^{-2}$ at every scale $0 \le k < n$, strict non-vanishing lower bound $c_{M_0, n, 0}^{\mathrm{W3}}(u) > (1/2)^u$ (triggering Theorem~\ref{thm:v2-antibypass}(3)'s triangle-inequality anti-bypass), and uniform physical bound
+\[
+  \bigl|c_{M_0, n, 0}^{\mathrm{W3}}(u)\bigr| \le \frac{3}{2}\left(\frac{1}{2}\right)^u \qquad (\forall\, M_0 \ge 4,\; n \ge 1,\; 1 \le u \le M_0/4).
+\]
+\end{proposition}
+
+\subsection{Witness~W1: Concrete periodic \texorpdfstring{$\Z_2$}{Z2} gauge ladder and exact transfer-matrix obstruction}
+
+Consider the periodic $N$-rung $\Z_2 = \{+1, -1\}$ gauge ladder ($N = 2^n M_0$) with top horizontal links $U_x \in \{\pm 1\}$, bottom links $D_x \in \{\pm 1\}$, and vertical rungs $V_x \in \{\pm 1\}$ ($x \in \Z/N\Z$). Under local gauge transformations $(g^{\mathrm{top}}_x, g^{\mathrm{bot}}_x) \in \{\pm 1\}^2$, the plaquette holonomy $W_x := U_x V_{x+1} D_x V_x$ is strictly gauge-invariant, and literal two-link decimation $B_M$ multiplies adjacent plaquettes: $W_y^{(1)} = W_{2y} W_{2y+1}$ (\texttt{z2\_ladder\_holonomy\_and\_decimation}). Moreover, fixing $(D, V)$ arbitrarily uniquely solves $U_x = W_x V_x V_{x+1} D_x$, so every tuple $(W_0, \dots, W_{N-1}) \in \{\pm 1\}^N$ has exactly $2^{2N}$ gauge-configuration preimages: under uniform Haar measure on the ladder, the $N$ plaquette holonomies are independent uniform $\{\pm 1\}$ variables.
+
+Endow the ladder with a gauge-invariant nearest-neighbor plaquette-coupled Gibbs weight governed by a positive $2 \times 2$ transfer matrix $T = \bigl(\begin{smallmatrix}a & b \\ b & c\end{smallmatrix}\bigr)$ with eigenvalues $\lambda_+ > \lambda_- > 0$, ratio $\rho := \lambda_- / \lambda_+ \in (0, 1)$, and $k$-step block operator $M_k := (T \sigma_z)^{2^k}$ ($\sigma_z = \operatorname{diag}(1, -1)$) corresponding to $W_y^{(k)} = \prod_{j=0}^{2^k - 1} W_{2^k y + j}$. In the eigenbasis $\{v_+, v_-\}$ of $T$, let $\tilde{\alpha}_k, \tilde{\beta}_k, \tilde{\gamma}_k, \tilde{\delta}_k$ denote the entries of $\lambda_+^{-2^k} M_k$.
+
+\begin{theorem}[Exact transfer-matrix covariance law and Witness~W1 amplification]
+\label{thm:transfer-matrix}
+\begin{enumerate}
+  \item \textbf{Exact covariance identity} (\texttt{transfer\_matrix\_exact\_cov\_identity}): Writing $m = 2^k$, $L = 2^n(2u)$, $r_L = \rho^{L-m}$, $r_{NL} = \rho^{N-L-m}$, $r_N = \rho^N$, and $r_m = \rho^m$, the truncated two-plaquette correlator of the $k$-fold decimated ladder satisfies the exact identity
+  \[
+    c_k(u) = \frac{\tilde{\beta}_k \tilde{\gamma}_k (\rho^{L - 2^k} + \rho^{N - L - 2^k})}{1 + \rho^N} + \frac{\rho^N (\tilde{\alpha}_k - \tilde{\delta}_k \rho^{-2^k})^2}{(1 + \rho^N)^2}.
+  \]
+  \item \textbf{Exact rational Witness~W1} (\texttt{witness\_T522\_unrenormalized\_amplification}): For $T = \bigl(\begin{smallmatrix}5 & 2 \\ 2 & 2\end{smallmatrix}\bigr)$ ($\lambda_+ = 6$, $\lambda_- = 1$, $\rho = 1/6$) at $N = 16$ ($M_0 = 4$, $n = 2$, $u = 1$, $L = 8$), the exact rational correlators over $Z_{16}^2 = 7{,}958{,}661{,}109{,}952{,}043{,}104{,}206{,}849$ are
+  \begin{align*}
+    c_0 &= \frac{6{,}065{,}132{,}175{,}452{,}086{,}272}{7{,}958{,}661{,}109{,}952{,}043{,}104{,}206{,}849}, &
+    c_1 &= \frac{9{,}097{,}731{,}489{,}583{,}706{,}112}{7{,}958{,}661{,}109{,}952{,}043{,}104{,}206{,}849}, \\[0.35em]
+    c_2 &= \frac{111{,}454{,}344{,}324{,}329{,}352{,}192}{7{,}958{,}661{,}109{,}952{,}043{,}104{,}206{,}849},
+  \end{align*}
+  verifying exact telescoping $c_0 = c_2 + (c_0 - c_1) + (c_1 - c_2)$ and unrenormalized amplification $c_2 / c_0 > 18$ ($\approx 18.376$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Physical meaning of Witness~W1]
+Because $T \sigma_z = \bigl(\begin{smallmatrix}5 & -2 \\ 2 & -2\end{smallmatrix}\bigr)$ has spectral radius $\mu = (3 + \sqrt{33})/2 < 6 = \lambda_+$, the block amplitude $\tilde{\beta}_k \tilde{\gamma}_k$ suffers UV perimeter self-energy damping $(\mu/\lambda_+)^{2^{k+1}}$, while the inner gap between two $2^k$-blocks shrinks from $L - 1$ to $L - 2^k$, amplifying the correlator by $\rho^{-2^k} = 6^{2^k}$. Because $6 (\mu/\lambda_+)^2 > 1$, the gap-shortening factor overwhelms the self-energy damping at fixed $\rho = 1/6$, driving $c_2 > 18 c_0$ and producing $O(1)$ unrenormalized step differences $R_k = c_k - c_{k+1}$. This concrete exact calculation demonstrates why Version~1's unrenormalized fixed-$\beta$ straight-line decimation ($Z_k \equiv 1$) cannot yield small UV remainders without scale-dependent wave-function renormalization $Z_k$ or covariant smearing.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_rstaple_support_and_ladder.pdf}
+  \caption{(a)~Terminal $r$-staple touch-walk separation $D_n^{(r)}(3, u)$ as a function of IR separation $u$ for $r \in \{0, 1, 2\}$, showing the sharp non-overlap threshold $u \ge r + 1$ and overlap regime $D \le 0$ for $u \le r$ (Theorem~\ref{thm:rstaple}). (b)~Normalized correlator ratios $c_k / c_0$ across scales $k \in \{0, 1, 2\}$ comparing bare unrenormalized $\Z_2$ ladder decimation (Witness~W1, $c_2/c_0 > 18$) against the controlled asymptotically free tower (Witness~W3).}
+  \label{fig:rstaple-ladder}
+\end{figure}
+
+\section{Formalization Boundary, Exact Verification, and Open Problems}
+\label{sec:verification}
+
+\subsection{Complete 1-to-1 formalization boundary}
+
+Every theorem in Sections~\ref{sec:adversarial}--\ref{sec:witnesses} is audited in standalone zero-Mathlib Lean~4.36.0 (\texttt{lean/WilsonRGInterface.lean}, \texttt{lean/AuditAxioms.lean}) using \texttt{lean -DwarningAsError=true} with zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and every declaration depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}. The continuous compact-Lie-group Borel pushforward proposition (Proposition~\ref{prop:continuous-transport}) is proved analytically in prose and clearly separated from the Lean-certified layer in Table~\ref{tab:formalization-boundary}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 1-to-1 formalization boundary for \texttt{ARR-2026-0WG9YDY5BA9S3RF4} (Version~2). All 38 Lean~4.36.0 theorems compile cleanly with \texttt{-DwarningAsError=true} and pass \texttt{AuditAxioms.lean} with axioms strictly in \texttt{[propext, Classical.choice, Quot.sound]}.}
+\label{tab:formalization-boundary}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+\textbf{Section / Result} & \textbf{\#} & \textbf{Lean~4.36.0 Declaration(s) (\texttt{WilsonRGInterface})} & \textbf{Status} \\
+\midrule
+Sec.~\ref{sec:af-flow}, Thm.~\ref{thm:af-flow} & 6 & \texttt{invCoupling\_pos}, \texttt{af\_coupling\_sq\_pos}, \texttt{af\_coupling\_sq\_strictMono\_uv\_to\_ir}, \texttt{af\_coupling\_one\_loop\_recursion}, \texttt{af\_step\_telescoping\_bound}, \texttt{af\_coupling\_pow\_sum\_bound} & Lean~4.36.0 \\
+Sec.~\ref{sec:geometry}, Prop.~\ref{prop:decimation} & 7 & \texttt{holonomy\_gauge\_covariant}, \texttt{class\_observable\_gauge\_invariant}, \texttt{coarseEmbed\_shift\_wrap}, \texttt{blockMap\_local}, \texttt{blockMap\_gauge\_covariant}, \texttt{blockMap\_plaquette\_8edge}, \texttt{iteratedBlockMap\_gauge\_covariant} & Lean~4.36.0 \\
+Sec.~\ref{sec:geometry}, Thm.~\ref{thm:rstaple} & 10 & \texttt{periodicDist\_symm}, \texttt{periodicDist\_triangle}, \texttt{touch\_step\_potential\_le\_one}, \texttt{canonicalPlaquette\_dist\_eq}, \texttt{canonicalPlaquette\_dist\_doubles}, \texttt{rStaple\_support\_interval\_closed\_form}, \texttt{rStaple\_kStep\_separation\_lower}, \texttt{rStaple\_overlap\_counterexample\_below\_threshold}, \texttt{bare\_kStep\_separation\_sharp}, \texttt{intermediate\_remainder\_separation\_pos} & Lean~4.36.0 \\
+Sec.~\ref{sec:adversarial}, CM~1--5 \& Thm.~\ref{thm:v2-antibypass} & 8 & \texttt{countermodel1\_scalar\_relabeling}, \texttt{countermodel2\_sink\_flow\_trivial}, \texttt{countermodel3\_per\_volume\_vacuous}, \texttt{countermodel4\_odd\_dyadic\_needs\_depth\_zero}, \texttt{countermodel5\_v1\_n1\_collapse}, \texttt{v2\_domain\_injective\_no\_collapse}, \texttt{v2\_strong\_coupling\_exit}, \texttt{v2\_triangle\_inequality\_anti\_bypass} & Lean~4.36.0 \\
+Sec.~\ref{sec:continuous-measure}, Thm.~\ref{thm:gate-soundness} \& Prop.~\ref{prop:w3} & 4 & \texttt{finitePushforward\_isProb\_and\_cov\_transport}, \texttt{wf\_renormalized\_telescoping}, \texttt{af\_multiscale\_gate\_soundness}, \texttt{concrete\_af\_gate\_witness} & Lean~4.36.0 \\
+Sec.~\ref{sec:witnesses}, Thm.~\ref{thm:transfer-matrix} & 3 & \texttt{z2\_ladder\_holonomy\_and\_decimation}, \texttt{transfer\_matrix\_exact\_cov\_identity}, \texttt{witness\_T522\_unrenormalized\_amplification} & Lean~4.36.0 \\
+\midrule
+Sec.~\ref{sec:continuous-measure}, Prop.~\ref{prop:continuous-transport} & 1 & Continuous $\mathrm{SU}(N_c)$ Borel pushforward, $L^\infty \subset L^2$ integrability, and 3-term covariance transport & Paper-level \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{AST zero-float exact Python/SymPy verification summary}
+
+Every quantitative identity and witness in the manuscript is independently cross-checked by \texttt{src/exact\_verify.py} (using strictly \texttt{fractions.Fraction} and \texttt{sympy.Rational}, audited by \texttt{src/ast\_zero\_float\_audit.py} for zero floating-point literals, zero \texttt{float()} calls, and zero approximate numerical libraries, with 8/8 \texttt{pytest -W error} tests passing). Key exact witnesses recorded in \texttt{data/exact\_witnesses.json} are summarized in Table~\ref{tab:witnesses}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of exact rational and combinatorial witnesses certified jointly by Lean~4.36.0 and the AST zero-float Python/SymPy suite (\texttt{data/exact\_witnesses.json}).}
+\label{tab:witnesses}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+\textbf{Witness / Suite} & \textbf{Exact Value / Bound} & \textbf{Role in Manuscript} \\
+\midrule
+Suite~1: AF partial sum ($u_{\mathrm{IR}}=2, b_0=1, p=2$) & $n=1\!: 1/9,\; n=2\!: 25/144,\; n=4\!: 829/3600 < 1/2$ & Thm.~\ref{thm:af-flow}(5) uniform cap \\
+Suite~2: $r$-staple overlap ($u = r$) & $D_2^{(1)}(2,1) = -3,\; D_3^{(2)}(3,2) = -5$ & Thm.~\ref{thm:rstaple}(3) sharp threshold \\
+Suite~3: v2 injectivity grid & $90/90$ distinct $(2^n M_0, \beta_{\mathrm{IR}}+\gamma n, 2^n u)$ & Thm.~\ref{thm:v2-antibypass}(1) non-collapse \\
+Suite~4: $\Z_2$ ladder enum.\ ($N=8, L=4$) & $Z_8 = 1{,}679{,}617$, enum.\ $=$ transfer matrix & Prop.~\ref{prop:decimation} \& Thm.~\ref{thm:transfer-matrix} \\
+Witness~W1: $\Z_2$ ladder ($T_{522}, N=16$) & $c_2/c_0 = 111454344324329352192 / 6065132175452086272 > 18$ & Thm.~\ref{thm:transfer-matrix}(2) bare distortion \\
+Witness~W3: AF gate ($u=1$) & $c_0^{(1)}(1) = 5/9,\; c_0^{(2)}(1) = 169/288 < 3/4$ & Prop.~\ref{prop:w3} non-vacuity \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Explicitly open problems}
+
+Four major mathematical problems remain completely open and are not claimed here:
+\begin{enumerate}
+  \item \textbf{Four-dimensional $\mathrm{SU}(N_c)$ Wilson gate witness:} Establishing the (IR) and (UV) bounds of Definition~\ref{def:af-gate} (including the required wave-function renormalization $Z_k(n)$ and covariant smearing kernel) for the physical 4D $\mathrm{SU}(N_c)$ Wilson Gibbs measure is the full open analytic problem of constructive Yang--Mills RG~\cite{Balaban1987,Balaban1988a,Balaban1988b,Balaban1989,Dimock2013a,Dimock2013b,Dimock2014}.
+  \item \textbf{Non-Abelian smeared covariant projection in Lean:} Formalizing polar-decomposition or heat-kernel projection back into $\mathrm{SU}(N_c)$ for $r \ge 1$ smeared blocking kernels and proving its Borel measurability on the non-singular open set.
+  \item \textbf{Odd separations and non-dyadic scales:} By Countermodel~\ref{cm:depth0}, any positive-depth dyadic tower covers separations $2^n u$ ($u \ge r+1$); extending uniform decay to odd fine separations requires an independent analytic interpolation or reflection-positivity input.
+  \item \textbf{Thermodynamic and continuum limits:} Theorem~\ref{thm:gate-soundness} is a finite-torus uniform estimate over $(M_0, n)$; constructing infinite-volume Schwinger functions, verifying Osterwalder--Schrader axioms, and taking $a_n = 2^{-n} \to 0$ remain open.
+\end{enumerate}
+
+\section{Reproducibility}
+\label{sec:repro}
+
+The complete standalone repository is published under the MIT license (code/Lean) and CC-BY-4.0 (manuscript) at \url{https://github.com/lluiseriksson/wilson-rg-interface-v2} (release tag \texttt{v1.0.0}), corresponding to canonical record \url{https://airr.science/papers/ARR-2026-0WG9YDY5BA9S3RF4/}, with continuous integration verifying all Lean~4.36.0 and Python/SymPy checks on both \texttt{main} and the release tag:
+\begin{verbatim}
+cd lean
+lean -DwarningAsError=true -o WilsonRGInterface.olean WilsonRGInterface.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
+cd ..
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+pytest -W error -v
+\end{verbatim}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

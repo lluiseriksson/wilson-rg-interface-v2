@@ -1,0 +1,50 @@
+{
+  "suite_1_af_flow": {
+    "status": "PASS",
+    "checked_triples": 108,
+    "uIR2_b01_p2_upper": "1/2",
+    "uIR2_b01_p2_partial_sums": {
+      "n=1": "1/9",
+      "n=2": "25/144",
+      "n=4": "869/3600",
+      "n=8": "380729/1270080"
+    }
+  },
+  "suite_2_rstaple_support": {
+    "status": "PASS",
+    "checked_configs": 160,
+    "overlap_witnesses": {
+      "r=1,n=2,u=1": -3,
+      "r=2,n=3,u=2": -5,
+      "r=3,n=4,u=3": -11
+    }
+  },
+  "suite_3_adversarial": {
+    "status": "PASS",
+    "distinct_v2_points": 90,
+    "anti_bypass_verified_depths": 9
+  },
+  "suite_4_z2_ladder": {
+    "status": "PASS",
+    "enum_N8_Z": "1679617",
+    "W1_c0": "6065132175452086272/7958661109952043104206849",
+    "W1_c1": "9097731489583706112/7958661109952043104206849",
+    "W1_c2": "111454344324329352192/7958661109952043104206849",
+    "W1_c2_over_c0_exact": "16589259736203/902755775048"
+  },
+  "suite_5_symbolic_w3": {
+    "status": "PASS",
+    "symbolic_transfer_residual": "0",
+    "W3_u1_values": {
+      "n=1": "5/9",
+      "n=2": "169/288",
+      "n=3": "4369/7200",
+      "n=4": "4469/7200",
+      "n=8": "1650809/2540160"
+    }
+  },
+  "suite_6_lean_inventory": {
+    "status": "PASS",
+    "audited_theorem_count": 38
+  }
+}
